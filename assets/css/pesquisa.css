@@ -1,0 +1,142 @@
+.pesquisa-area {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.pesquisa-banner {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.pesquisa-banner h1 {
+    color: #4b286d;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.pesquisa-banner p {
+    color: #5f526b;
+}
+
+.formulario {
+    background: #eee4f7;
+    padding: 30px;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 18px;
+    align-items: end;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    color: #4b286d;
+    margin-bottom: 9px;
+}
+
+.campo select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cdb5df;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+}
+
+#botaoPesquisar {
+    padding: 15px 24px;
+    background: #70449a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#botaoPesquisar:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#mensagemPesquisa {
+    margin: 22px 0;
+    padding: 17px;
+    background: #f3eaf8;
+    border-radius: 12px;
+    color: #4b286d;
+}
+
+.mapa-titulo {
+    color: #4b286d;
+    margin: 35px 0 15px;
+}
+
+#mapa {
+    width: 100%;
+    height: 500px;
+    min-height: 400px;
+    background: #e9e2ed;
+    border: 2px solid #d8c3e5;
+    border-radius: 18px;
+    z-index: 1;
+}
+
+#listaResultados {
+    margin-top: 25px;
+}
+
+.resultado-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 15px #4b286d12;
+    border-left: 5px solid #a783c7;
+}
+
+.resultado-card h3 {
+    color: #4b286d;
+    margin-bottom: 10px;
+}
+
+.resultado-card p {
+    margin: 5px 0;
+    color: #5f526b;
+}
+
+.resultado-card button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #70449a;
+    color: white;
+    cursor: pointer;
+}
+
+.aviso-dados {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f3eaf8;
+    border-radius: 12px;
+    color: #5f526b;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    #mapa {
+        height: 380px;
+    }
+
+    .pesquisa-banner h1 {
+        font-size: 28px;
+    }
+
+}
