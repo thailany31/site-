@@ -1,0 +1,472 @@
+
+/* =========================================
+   ELAS EM REDE
+   Saúde da Mulher
+   Identidade visual: Roxo e Lilás
+========================================= */
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #faf8fc;
+    color: #39264d;
+    line-height: 1.6;
+}
+
+
+/* CORES DO PROJETO */
+
+:root {
+    --roxo-escuro: #4b286d;
+    --roxo: #70449a;
+    --lilas: #a783c7;
+    --lilas-claro: #eee4f7;
+    --fundo: #faf8fc;
+    --branco: #ffffff;
+    --texto: #5f526b;
+}
+
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    min-height: 90px;
+    background-color: var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 8%;
+    box-shadow: 0 3px 15px rgba(75, 40, 109, 0.08);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--roxo-escuro);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--lilas);
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--texto);
+}
+
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--roxo-escuro);
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    color: var(--lilas);
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--lilas);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.menu a:hover::after,
+.menu a.ativo::after {
+    width: 100%;
+}
+
+
+/* PÁGINA INICIAL */
+
+.inicio {
+    min-height: 570px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+    background: linear-gradient(
+        120deg,
+        #f5effb,
+        #eee3f7,
+        #faf8fc
+    );
+}
+
+.inicio-conteudo {
+    flex: 1;
+    max-width: 600px;
+}
+
+.subtitulo {
+    color: var(--roxo);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.inicio h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: var(--roxo-escuro);
+    margin: 20px 0;
+}
+
+.inicio h1 span {
+    color: var(--lilas);
+}
+
+.inicio p {
+    color: var(--texto);
+    font-size: 16px;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+
+/* BOTÕES */
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.botao-principal,
+.botao-secundario {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.botao-principal {
+    background-color: var(--roxo);
+    color: var(--branco);
+    box-shadow: 0 5px 15px rgba(112, 68, 154, 0.2);
+}
+
+.botao-principal:hover {
+    background-color: var(--roxo-escuro);
+    transform: translateY(-3px);
+}
+
+.botao-secundario {
+    color: var(--roxo);
+    border: 2px solid var(--roxo);
+    background: transparent;
+}
+
+.botao-secundario:hover {
+    background: var(--roxo);
+    color: var(--branco);
+}
+
+
+/* IMAGEM PRINCIPAL */
+
+.inicio-imagem {
+    flex: 1;
+    max-width: 500px;
+}
+
+.inicio-imagem img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(75, 40, 109, 0.18);
+}
+
+
+/* SEÇÃO INFORMATIVA */
+
+.informacao {
+    padding: 85px 8%;
+    background-color: var(--branco);
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao span {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--lilas);
+    letter-spacing: 2px;
+}
+
+.titulo-secao h2 {
+    font-size: 32px;
+    color: var(--roxo-escuro);
+    margin: 10px 0;
+}
+
+.titulo-secao p {
+    color: var(--texto);
+    font-size: 15px;
+}
+
+
+/* CARTÕES */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #faf7fd;
+    padding: 35px 25px;
+    border-radius: 18px;
+    border: 1px solid #eee4f7;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(75, 40, 109, 0.10);
+}
+
+.icone {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: var(--lilas-claro);
+    color: var(--roxo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--roxo-escuro);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--texto);
+    font-size: 14px;
+}
+
+
+/* CHAMADA PARA PESQUISA */
+
+.chamada {
+    margin: 70px 8%;
+    padding: 45px;
+    border-radius: 22px;
+    background: linear-gradient(
+        120deg,
+        #70449a,
+        #a783c7
+    );
+    color: var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.chamada h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.chamada p {
+    font-size: 14px;
+    color: #f3eafa;
+}
+
+.chamada .botao-principal {
+    background: var(--branco);
+    color: var(--roxo-escuro);
+    white-space: nowrap;
+}
+
+.chamada .botao-principal:hover {
+    background: var(--lilas-claro);
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    background: #38214f;
+    color: var(--branco);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.rodape h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.rodape p {
+    color: #e5d9ef;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.rodape small {
+    display: block;
+    color: #c7b3d9;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+
+/* RESPONSIVIDADE PARA CELULARES E TABLETS */
+
+@media (max-width: 900px) {
+
+    .cabecalho {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .inicio {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .inicio-conteudo {
+        max-width: 100%;
+    }
+
+    .inicio p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .botoes {
+        justify-content: center;
+    }
+
+    .inicio-imagem {
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chamada {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 20px 5%;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .inicio {
+        padding: 55px 6%;
+    }
+
+    .inicio h1 {
+        font-size: 34px;
+    }
+
+    .inicio-imagem img {
+        height: 250px;
+    }
+
+    .informacao {
+        padding: 60px 6%;
+    }
+
+    .titulo-secao h2 {
+        font-size: 25px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .chamada {
+        margin: 45px 6%;
+        padding: 30px 20px;
+    }
+
+    .chamada h2 {
+        font-size: 21px;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        text-align: center;
+    }
+
+}
