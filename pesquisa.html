@@ -1,139 +1,82 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pesquisa de UBS | ELAS EM REDE</title>
-
-<link rel="stylesheet" href="assets/css/style.css">
-
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<link rel="stylesheet" href="assets/css/pesquisa.css">
+<title>UBS - Mato Grosso do Sul</title>
+<!-- CSS do Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com" />
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+select { padding: 8px; font-size: 16px; margin-bottom: 15px; width: 300px; }
+#map { height: 500px; width: 100%; border-radius: 8px; border: 1px solid #ccc; }
+</style>
 </head>
-
 <body>
 
-<header class="cabecalho">
+<h2>Unidades Básicas de Saúde - MS</h2>
 
-    <div class="logo">
-        <span>ELAS</span> EM REDE
-        <small>Saúde, informação e cuidado ao alcance de todas.</small>
-    </div>
+<label for="cidade">Escolha a cidade:</label>
+<select id="cidade" onchange="filtrarCidade()">
+<option value="todas">Todo o Estado (MS)</option>
+<option value="Campo Grande">Campo Grande</option>
+<option value="Dourados">Dourados</option>
+<option value="Três Lagoas">Três Lagoas</option>
+</select>
 
-    <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="beneficios.html">Benefícios</a>
-        <a href="pesquisa.html" class="ativo">Pesquisa</a>
-    </nav>
+<div id="map"></div>
 
-</header>
+<!-- JavaScript do Leaflet -->
+<script src="https://unpkg.com"></script>
+<script>
+// 1. Inicia o mapa centralizado em Mato Grosso do Sul
+const map = L.map('map').setView([-20.5, -54.5], 6);
 
-<main class="pesquisa-area">
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+attribution: '&copy; OpenStreetMap'
+}).addTo(map);
 
-    <section class="pesquisa-banner">
+// 2. Lista de UBS (exemplo com coordenadas reais aproximadas)
+const listaUBS = [
+{ nome: "UBS Coronel Antonino", cidade: "Campo Grande", lat: -20.4285, lng: -54.6067, end: "Rua Dr. Meirelles, s/n" },
+{ nome: "UBS Tiradentes", cidade: "Campo Grande", lat: -20.4682, lng: -54.5821, end: "Av. José Nogueira Vieira" },
+{ nome: "UBS Seleta", cidade: "Dourados", lat: -22.2145, lng: -54.8052, end: "Rua dos Missionários" },
+{ nome: "UBS Izidro Pedroso", cidade: "Dourados", lat: -22.2410, lng: -54.8190, end: "Rua Cabral" },
+{ nome: "UBS Vila Nova", cidade: "Três Lagoas", lat: -20.7891, lng: -51.7012, end: "Rua Bom Jesus da Lapa" }
+];
 
-        <span class="subtitulo">ENCONTRE ATENDIMENTO</span>
+// Camada para guardar e limpar os pinos facilmente
+let camadaPinos = L.layerGroup().addTo(map);
 
-        <h1>Encontre uma unidade de saúde</h1>
+function mostrarPinos(dados) {
+camadaPinos.clearLayers();
+const limites = [];
 
-        <p>
-            Selecione seu estado e município para localizar
-            as Unidades Básicas de Saúde cadastradas.
-        </p>
+dados.forEach(ubs => {
+const pino = L.marker([ubs.lat, ubs.lng])
+.bindPopup(`<b>${ubs.nome}</b><br>${ubs.cidade} - MS<br>${ubs.end}`);
+camadaPinos.addLayer(pino);
+limites.push([ubs.lat, ubs.lng]);
+});
 
-    </section>
+// Ajusta o zoom automaticamente para enquadrar os pinos da cidade
+if (limites.length > 0) {
+map.fitBounds(limites, { padding:, maxZoom: 14 });
+}
+}
 
-    <section class="formulario">
+function filtrarCidade() {
+const escolhida = document.getElementById('cidade').value;
+if (escolhida === 'todas') {
+mostrarPinos(listaUBS);
+map.setView([-20.5, -54.5], 6);
+} else {
+const filtradas = listaUBS.filter(ubs => ubs.cidade === escolhida);
+mostrarPinos(filtradas);
+}
+}
 
-        <div class="campo">
-
-            <label for="estado">Estado</label>
-
-            <select id="estado">
-                <option value="">Selecione o estado</option>
-            </select>
-
-        </div>
-
-        <div class="campo">
-
-            <label for="cidade">Município</label>
-
-            <select id="cidade" disabled>
-                <option value="">Selecione primeiro o estado</option>
-            </select>
-
-        </div>
-
-        <button id="botaoPesquisar" type="button">
-            Pesquisar UBS
-        </button>
-
-    </section>
-
-    <div id="mensagemPesquisa" role="status">
-        Selecione seu estado e município para começar.
-    </div>
-
-    <h2 class="mapa-titulo" id="tituloMapa">
-        Mapa das unidades de saúde
-    </h2>
-
-    <div id="mapa"></div>
-
-    <h2 class="mapa-titulo">
-        Unidades encontradas
-    </h2>
-
-    <div id="listaResultados">
-        <p>Os resultados aparecerão aqui.</p>
-    </div>
-
-    <div class="aviso-dados">
-
-        <strong>Fonte dos dados:</strong>
-        Ministério da Saúde – Cadastro Nacional de Estabelecimentos
-        de Saúde (CNES).
-
-        <br><br>
-
-        O cadastro pode incluir estabelecimentos públicos e privados.
-        Confirme diretamente com a unidade ou Secretaria Municipal
-        de Saúde se ela atende pelo SUS, quais serviços oferece
-        e seus horários.
-
-        <br><br>
-
-        Os limites municipais são consultados na API do IBGE.
-        O mapa utiliza cartografia da Esri, sem utilizar
-        blocos colaborativos do OpenStreetMap.
-
-    </div>
-
-</main>
-
-<footer class="rodape">
-
-    <h2>ELAS EM REDE</h2>
-
-    <p>Saúde, informação e cuidado ao alcance de todas.</p>
-
-    <p>Trabalho de Conclusão de Curso – 3º Ano do Ensino Médio</p>
-
-    <p>Escola Estadual Alício Araújo</p>
-
-    <small>© 2026 ELAS EM REDE. Projeto educacional.</small>
-
-</footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script src="assets/js/pesquisa.js"></script>
-
+// Carrega todos os pinos ao abrir a página
+mostrarPinos(listaUBS);
+</script>
 </body>
 </html>
