@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UBS - Mato Grosso do Sul</title>
 
-<link rel="stylesheet" href="https://jsdelivr.net" />
+<link rel="stylesheet" href="https://unpkg.com" />
 
 <style>
 body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; }
 .controles { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 select { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; min-width: 280px; }
 #status { font-size: 14px; color: #333; font-weight: bold; }
-#map { height: 550px; width: 100%; border-radius: 8px; border: 1px solid #ccc; }
+#map { height: 550px; width: 100%; border-radius: 8px; border: 1px solid #ccc; background: #e5e3df; }
 </style>
 </head>
 <body>
@@ -22,15 +22,15 @@ select { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #
 <div class="controles">
 <label for="cidade"><strong>Escolha sua cidade:</strong></label>
 <select id="cidade" onchange="filtrarUBS()">
-<option value="">Carregando municípios e dados...</option>
+<option value="">Carregando municípios...</option>
 </select>
 <span id="status"></span>
 </div>
 
 <div id="map"></div>
 
-<script src="https://jsdelivr.net"></script>
-<script src="https://jsdelivr.net"></script>
+<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
 
 <script>
 const map = L.map('map').setView([-20.5, -54.5], 6);
@@ -58,6 +58,9 @@ option.value = String(m.id).substring(0, 6);
 option.textContent = m.nome;
 select.appendChild(option);
 });
+} catch (erro) {
+select.innerHTML = '<option value="">Erro ao carregar lista de cidades</option>';
+}
 
 Papa.parse('ubs_ms.csv', {
 download: true,
@@ -68,18 +71,14 @@ todasUBS = resultados.data.filter(ubs => String(ubs.UF).trim() === '50');
 status.textContent = `Base carregada: ${todasUBS.length} UBS em MS.`;
 },
 error: function() {
-status.textContent = 'Erro: verifique se o arquivo ubs_ms.csv está no repositório.';
+status.textContent = 'Aviso: suba o arquivo ubs_ms.csv na mesma pasta do GitHub para ver os pinos.';
 }
 });
-
-} catch (erro) {
-select.innerHTML = '<option value="">Erro ao carregar lista</option>';
-}
 }
 
 function filtrarUBS() {
-const codigoIBGE = document.getElementById('cidade').value;
 const select = document.getElementById('cidade');
+const codigoIBGE = select.value;
 const nomeCidade = select.options[select.selectedIndex].text;
 const status = document.getElementById('status');
 
@@ -112,7 +111,7 @@ limites.push([lat, lng]);
 });
 
 if (limites.length > 0) {
-map.fitBounds(limites, { padding: L.point(30, 30), maxZoom: 15 });
+map.fitBounds(limites, { padding:, maxZoom: 15 });
 status.textContent = `${limites.length} unidade(s) encontrada(s) em ${nomeCidade}.`;
 } else {
 status.textContent = `Nenhuma UBS encontrada em ${nomeCidade}.`;
