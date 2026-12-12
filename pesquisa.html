@@ -1,57 +1,259 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UBS - Mato Grosso do Sul</title>
+
+<title>Pesquisa de UBS | ELAS EM REDE</title>
+
 <style>
-body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; background: #f9f9f9; }
-h2 { color: #1a365d; }
-.controles { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-select { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; min-width: 280px; }
-#status { font-size: 14px; color: #2b6cb0; font-weight: bold; }
-.mapa-box { width: 100%; height: 550px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.15); background: #e2e8f0; }
-iframe { width: 100%; height: 100%; border: 0; }
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background: #f9f7fc;
+color: #30263a;
+}
+
+/* CABEÇALHO */
+
+header {
+background: #ffffff;
+padding: 20px 5%;
+margin-bottom: 30px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.cabecalho {
+max-width: 1150px;
+margin: auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo h1 {
+color: #4b286d;
+font-size: 25px;
+font-weight: bold;
+margin: 0 0 5px;
+}
+
+.logo p {
+color: #5f526b;
+font-size: 12px;
+margin: 0;
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+nav {
+display: flex;
+align-items: center;
+gap: 30px;
+flex-wrap: wrap;
+}
+
+nav a {
+color: #30263a;
+text-decoration: none;
+font-size: 15px;
+font-weight: bold;
+padding-bottom: 8px;
+transition: 0.3s;
+}
+
+nav a:hover {
+color: #8b55b0;
+}
+
+nav a.ativo {
+color: #4b286d;
+border-bottom: 2px solid #4b286d;
+}
+
+/* CONTEÚDO DA PESQUISA */
+
+.conteudo {
+max-width: 1150px;
+margin: 0 auto 50px;
+padding: 0 25px;
+}
+
+h2 {
+color: #4b286d;
+font-size: 28px;
+margin-bottom: 25px;
+}
+
+/* CONTROLES */
+
+.controles {
+margin-bottom: 20px;
+display: flex;
+gap: 15px;
+align-items: center;
+flex-wrap: wrap;
+background: #eee4f7;
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.controles label {
+color: #4b286d;
+}
+
+select {
+padding: 12px;
+font-size: 15px;
+border-radius: 6px;
+border: 1px solid #cdb5df;
+min-width: 280px;
+background: #ffffff;
+color: #5f526b;
+}
+
+#status {
+font-size: 14px;
+color: #5f526b;
+font-weight: bold;
+}
+
+/* MAPA */
+
+.mapa-box {
+width: 100%;
+height: 550px;
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+background: #e2e8f0;
+}
+
+iframe {
+width: 100%;
+height: 100%;
+border: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+.cabecalho {
+flex-direction: column;
+align-items: flex-start;
+}
+
+nav {
+gap: 18px;
+}
+
+h2 {
+font-size: 23px;
+}
+
+.controles {
+flex-direction: column;
+align-items: flex-start;
+}
+
+select {
+width: 100%;
+min-width: 0;
+}
+
+.mapa-box {
+height: 450px;
+}
+}
+
 </style>
 </head>
+
 <body>
-<header style="background: #fff; padding: 15px; margin-botton: 20px; border-radius: 8px;">
-  <h2 style="color: #4b286d; margin-botton: 12px;">
-    ELAS EM REDE
-  </h2>
-  <p style="color: #5f526b; margin-botton: 15px;">
-    Saúde, informção e cuidado ao alcance de todas.
-  </p>
-  <nav style="display: flex; gap:20px; flex-wrap;">
-    <a href="index.html" style="color:#6b4387; text-decoration: none;"> Inicio</a>
-    <a href="sobre.html" style="color:#6b4387; text-decoration: none;"> Sobre</a>
-    <a href="Beneficios" style="color:#6b4387; text-decoration: none;"> Beneficios</a>
-    <a href="Pesquisa" style="color:#6b4387; text-decoration: none;"> Pesquisa</a>
-  </nav>
+
+<!-- CABEÇALHO E MENU -->
+
+<header>
+<div class="cabecalho">
+
+<div class="logo">
+<h1>ELAS EM REDE</h1>
+<p>Saúde, informação e cuidado ao alcance de todas.</p>
+</div>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="sobre.html">Sobre</a>
+<a href="beneficios.html">Benefícios</a>
+<a href="pesquisa.html" class="ativo">Pesquisa</a>
+</nav>
+
+</div>
 </header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+
+<main class="conteudo">
 
 <h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
 
 <div class="controles">
-<label for="cidade"><strong>Escolha sua cidade:</strong></label>
+
+<label for="cidade">
+<strong>Escolha sua cidade:</strong>
+</label>
+
 <select id="cidade" onchange="atualizarMapa()">
+
 <option value="">-- Selecione um município de MS (79) --</option>
+
 </select>
-<span id="status">Selecione uma cidade para visualizar as UBS no mapa.</span>
+
+<span id="status">
+Selecione uma cidade para visualizar as UBS no mapa.
+</span>
+
 </div>
 
 <div class="mapa-box">
-<iframe id="mapaFrame" allowfullscreen loading="lazy"></iframe>
+
+<iframe
+id="mapaFrame"
+allowfullscreen
+loading="lazy">
+</iframe>
+
 </div>
 
+</main>
+
+<!-- JAVASCRIPT DO MAPA -->
+
 <script>
+
 const baseUrl = "https://maps.google" + ".com/maps?q=";
+
 const frame = document.getElementById('mapaFrame');
 
 // Carrega o mapa inicial de Mato Grosso do Sul
+
 frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
 
 const cidadesMS = [
+
 "Água Clara", "Alcinópolis", "Amambai", "Anastácio", "Anaurilândia",
 "Angélica", "Antônio João", "Aparecida do Taboado", "Aquidauana", "Aral Moreira",
 "Bandeirantes", "Bataguassu", "Batayporã", "Bela Vista", "Bodoquena",
@@ -68,30 +270,49 @@ const cidadesMS = [
 "Rio Negro", "Rio Verde de Mato Grosso", "Rochedo", "Santa Rita do Pardo", "São Gabriel do Oeste",
 "Selvíria", "Sete Quedas", "Sidrolândia", "Sonora", "Tacuru",
 "Taquarussu", "Terenos", "Três Lagoas", "Vicentina"
+
 ];
 
 const select = document.getElementById('cidade');
+
+// Adiciona os municípios ao seletor
+
 cidadesMS.forEach(cidade => {
+
 const opt = document.createElement('option');
+
 opt.value = cidade;
 opt.textContent = cidade;
+
 select.appendChild(opt);
+
 });
 
+// FUNÇÃO PARA ATUALIZAR O MAPA
+
 function atualizarMapa() {
+
 const cidade = select.value;
+
 const status = document.getElementById('status');
 
 if (!cidade) {
+
 frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
+
 status.textContent = "Selecione uma cidade para visualizar as UBS no mapa.";
+
 return;
 }
 
 const busca = encodeURIComponent("Unidade Básica de Saúde UBS em " + cidade + " MS");
+
 frame.src = baseUrl + busca + "&z=13&output=embed";
+
 status.textContent = "Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
+
 }
+
 </script>
 
 </body>
