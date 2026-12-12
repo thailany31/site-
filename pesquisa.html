@@ -27,10 +27,16 @@ iframe { width: 100%; height: 100%; border: 0; }
 </div>
 
 <div class="mapa-box">
-<iframe id="mapaFrame" src="https://google.com" allowfullscreen loading="lazy"></iframe>
+<iframe id="mapaFrame" allowfullscreen loading="lazy"></iframe>
 </div>
 
 <script>
+const baseUrl = "https://maps.google" + ".com/maps?q=";
+const frame = document.getElementById('mapaFrame');
+
+// Carrega o mapa inicial de Mato Grosso do Sul
+frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
+
 const cidadesMS = [
 "Água Clara", "Alcinópolis", "Amambai", "Anastácio", "Anaurilândia",
 "Angélica", "Antônio João", "Aparecida do Taboado", "Aquidauana", "Aral Moreira",
@@ -60,18 +66,17 @@ select.appendChild(opt);
 
 function atualizarMapa() {
 const cidade = select.value;
-const frame = document.getElementById('mapaFrame');
 const status = document.getElementById('status');
 
 if (!cidade) {
-frame.src = "https://google.com";
+frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
 status.textContent = "Selecione uma cidade para visualizar as UBS no mapa.";
 return;
 }
 
 const busca = encodeURIComponent("Unidade Básica de Saúde UBS em " + cidade + " MS");
-frame.src = `https://google.com{busca}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-status.textContent = `Exibindo Unidades Básicas de Saúde em ${cidade} - MS.`;
+frame.src = baseUrl + busca + "&z=13&output=embed";
+status.textContent = "Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
 }
 </script>
 
