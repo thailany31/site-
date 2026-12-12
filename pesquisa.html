@@ -4,121 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UBS - Mato Grosso do Sul</title>
-
-<link rel="stylesheet" href="https://unpkg.com" />
-
 <style>
-body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; }
-.controles { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; background: #f9f9f9; }
+h2 { color: #1a365d; }
+.controles { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
 select { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; min-width: 280px; }
-#status { font-size: 14px; color: #333; font-weight: bold; }
-#map { height: 550px; width: 100%; border-radius: 8px; border: 1px solid #ccc; background: #e5e3df; }
+#status { font-size: 14px; color: #2b6cb0; font-weight: bold; }
+.mapa-box { width: 100%; height: 550px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.15); background: #e2e8f0; }
+iframe { width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
 
-<h2>Unidades Básicas de Saúde - Mato Grosso do Sul</h2>
+<h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
 
 <div class="controles">
 <label for="cidade"><strong>Escolha sua cidade:</strong></label>
-<select id="cidade" onchange="filtrarUBS()">
-<option value="">Carregando municípios...</option>
+<select id="cidade" onchange="atualizarMapa()">
+<option value="">-- Selecione um município de MS (79) --</option>
 </select>
-<span id="status"></span>
+<span id="status">Selecione uma cidade para visualizar as UBS no mapa.</span>
 </div>
 
-<div id="map"></div>
-
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
+<div class="mapa-box">
+<iframe id="mapaFrame" src="https://google.com" allowfullscreen loading="lazy"></iframe>
+</div>
 
 <script>
-const map = L.map('map').setView([-20.5, -54.5], 6);
+const cidadesMS = [
+"Água Clara", "Alcinópolis", "Amambai", "Anastácio", "Anaurilândia",
+"Angélica", "Antônio João", "Aparecida do Taboado", "Aquidauana", "Aral Moreira",
+"Bandeirantes", "Bataguassu", "Batayporã", "Bela Vista", "Bodoquena",
+"Bonito", "Brasilândia", "Caarapó", "Camapuã", "Campo Grande",
+"Caracol", "Cassilândia", "Chapadão do Sul", "Corguinho", "Coronel Sapucaia",
+"Corumbá", "Costa Rica", "Coxim", "Deodápolis", "Dois Irmãos do Buriti",
+"Douradina", "Dourados", "Eldorado", "Fátima do Sul", "Figueirão",
+"Glória de Dourados", "Guia Lopes da Laguna", "Iguatemi", "Inocência", "Itaporã",
+"Itaquiraí", "Ivinhema", "Japorã", "Jaraguari", "Jardim",
+"Jateí", "Juti", "Ladário", "Laguna Carapã", "Maracaju",
+"Miranda", "Mundo Novo", "Naviraí", "Nioaque", "Nova Alvorada do Sul",
+"Nova Andradina", "Novo Horizonte do Sul", "Paraíso das Águas", "Paranaíba", "Paranhos",
+"Pedro Gomes", "Ponta Porã", "Porto Murtinho", "Ribas do Rio Pardo", "Rio Brilhante",
+"Rio Negro", "Rio Verde de Mato Grosso", "Rochedo", "Santa Rita do Pardo", "São Gabriel do Oeste",
+"Selvíria", "Sete Quedas", "Sidrolândia", "Sonora", "Tacuru",
+"Taquarussu", "Terenos", "Três Lagoas", "Vicentina"
+];
 
-L.tileLayer('https://openstreetmap.org{z}/{x}/{y}.png', {
-attribution: '&copy; OpenStreetMap | Dados: CNES/MS'
-}).addTo(map);
-
-let camadaPinos = L.layerGroup().addTo(map);
-let todasUBS = [];
-
-async function iniciarSistema() {
 const select = document.getElementById('cidade');
+cidadesMS.forEach(cidade => {
+const opt = document.createElement('option');
+opt.value = cidade;
+opt.textContent = cidade;
+select.appendChild(opt);
+});
+
+function atualizarMapa() {
+const cidade = select.value;
+const frame = document.getElementById('mapaFrame');
 const status = document.getElementById('status');
 
-try {
-const resIBGE = await fetch('https://ibge.gov.br');
-const municipios = await resIBGE.json();
-municipios.sort((a, b) => a.nome.localeCompare(b.nome));
-
-select.innerHTML = '<option value="">-- Selecione um município (79) --</option>';
-municipios.forEach(m => {
-const option = document.createElement('option');
-option.value = String(m.id).substring(0, 6);
-option.textContent = m.nome;
-select.appendChild(option);
-});
-} catch (erro) {
-select.innerHTML = '<option value="">Erro ao carregar lista de cidades</option>';
-}
-
-Papa.parse('ubs_ms.csv', {
-download: true,
-header: true,
-skipEmptyLines: true,
-complete: function(resultados) {
-todasUBS = resultados.data.filter(ubs => String(ubs.UF).trim() === '50');
-status.textContent = `Base carregada: ${todasUBS.length} UBS em MS.`;
-},
-error: function() {
-status.textContent = 'Aviso: suba o arquivo ubs_ms.csv na mesma pasta do GitHub para ver os pinos.';
-}
-});
-}
-
-function filtrarUBS() {
-const select = document.getElementById('cidade');
-const codigoIBGE = select.value;
-const nomeCidade = select.options[select.selectedIndex].text;
-const status = document.getElementById('status');
-
-camadaPinos.clearLayers();
-
-if (!codigoIBGE) {
-map.setView([-20.5, -54.5], 6);
-status.textContent = `Base carregada: ${todasUBS.length} UBS em MS.`;
+if (!cidade) {
+frame.src = "https://google.com";
+status.textContent = "Selecione uma cidade para visualizar as UBS no mapa.";
 return;
 }
 
-const filtradas = todasUBS.filter(ubs => String(ubs.IBGE).trim().startsWith(codigoIBGE));
-const limites = [];
-
-filtradas.forEach(ubs => {
-const lat = parseFloat(String(ubs.LATITUDE).replace(',', '.'));
-const lng = parseFloat(String(ubs.LONGITUDE).replace(',', '.'));
-
-if (!isNaN(lat) && !isNaN(lng)) {
-const popupTexto = `
-<b>${ubs.NOME || 'UBS'}</b><br>
-${ubs.LOGRADOURO || ''}<br>
-Bairro: ${ubs.BAIRRO || 'Não informado'}<br>
-<small>${nomeCidade} - MS (CNES: ${ubs.CNES || ''})</small>
-`;
-const pino = L.marker([lat, lng]).bindPopup(popupTexto);
-camadaPinos.addLayer(pino);
-limites.push([lat, lng]);
+const busca = encodeURIComponent("Unidade Básica de Saúde UBS em " + cidade + " MS");
+frame.src = `https://google.com{busca}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+status.textContent = `Exibindo Unidades Básicas de Saúde em ${cidade} - MS.`;
 }
-});
-
-if (limites.length > 0) {
-map.fitBounds(limites, { padding:, maxZoom: 15 });
-status.textContent = `${limites.length} unidade(s) encontrada(s) em ${nomeCidade}.`;
-} else {
-status.textContent = `Nenhuma UBS encontrada em ${nomeCidade}.`;
-}
-}
-
-iniciarSistema();
 </script>
+
 </body>
 </html>
