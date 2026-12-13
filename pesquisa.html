@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,187 +8,211 @@
 
 <title>Pesquisa de UBS | ELAS EM REDE</title>
 
-<!-- CSS PRINCIPAL DO SITE -->
 <link rel="stylesheet" href="assets/css/style.css">
 
-<!-- ESTILIZAÇÃO EXCLUSIVA DO MAPA -->
 <style>
+
+/* CONTROLES DE PESQUISA */
+
 .pesquisa-controles {
-margin: 30px auto;
-padding: 22px;
-display: flex;
-align-items: center;
-gap: 15px;
-flex-wrap: wrap;
-background: #eee4f7;
-border: 1px solid #cdb5df;
-border-radius: 10px;
+    margin: 30px auto;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #eee4f7;
+    border: 1px solid #cdb5df;
+    border-radius: 10px;
 }
 
 .pesquisa-controles label {
-color: #4b286d;
-font-weight: bold;
+    color: #4b286d;
+    font-weight: bold;
 }
 
 .pesquisa-controles select {
-padding: 12px;
-font-size: 15px;
-border: 1px solid #cdb5df;
-border-radius: 6px;
-background: #fff;
-min-width: 280px;
-color: #5f526b;
-font-family: inherit;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #cdb5df;
+    border-radius: 6px;
+    background: #fff;
+    min-width: 280px;
+    color: #5f526b;
+    font-family: inherit;
 }
 
 #status {
-color: #5f526b;
-font-size: 14px;
-font-weight: bold;
+    color: #5f526b;
+    font-size: 14px;
+    font-weight: bold;
 }
 
+/* MAPA */
+
 .mapa-box {
-width: 100%;
-height: 550px;
-border-radius: 10px;
-overflow: hidden;
-background: #e2e8f0;
-box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    width: 100%;
+    height: 550px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
 }
 
 .mapa-box iframe {
-width: 100%;
-height: 100%;
-border: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
+
+/* BANNER ALINHADO À ESQUERDA */
+
+.pagina-banner {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px 30px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.pagina-banner .subtitulo,
+.pagina-banner h1,
+.pagina-banner p {
+    text-align: left;
+    margin-left: 0;
+}
+
+.pagina-banner .subtitulo {
+    display: block;
+}
+
+/* RESPONSIVIDADE */
 
 @media (max-width: 768px) {
-.pesquisa-controles {
-flex-direction: column;
-align-items: stretch;
+
+    .pesquisa-controles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pesquisa-controles select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mapa-box {
+        height: 450px;
+    }
+
 }
 
-.pesquisa-controles select {
-width: 100%;
-min-width: 0;
-}
-
-.mapa-box {
-height: 450px;
-}
-}
-  .pagina-banner {
-    width: 1100px;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 50px 30px;
-    text-align: center;
-    box-sizing: border-box;
-  }
-  .pagina-banner .subtitulo,
-  .pagina-banner h1,
-  .pagina-banner p {
-    text-align: center;
-  }
 </style>
 
 </head>
 
 <body>
 
-<!-- CABEÇALHO ORIGINAL DO SITE -->
+<!-- CABEÇALHO -->
 
 <header class="cabecalho">
 
-<div class="logo">
-<span>ELAS</span> EM REDE
-<small>Saúde, informação e cuidado ao alcance de todas.</small>
-</div>
+    <div class="logo">
+        <span>ELAS</span> EM REDE
+        <small>Saúde, informação e cuidado ao alcance de todas.</small>
+    </div>
 
-<nav class="menu">
-<a href="index.html">Início</a>
-<a href="sobre.html">Sobre</a>
-<a href="beneficios.html">Benefícios</a>
-<a href="pesquisa.html" class="ativo">Pesquisa</a>
-</nav>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="beneficios.html">Benefícios</a>
+        <a href="pesquisa.html" class="ativo">Pesquisa</a>
+    </nav>
 
 </header>
 
 <main>
 
-<!-- BANNER DA PÁGINA -->
+    <!-- BANNER DA PÁGINA -->
 
-<section class="pagina-banner">
+    <section class="pagina-banner">
 
-<span class="subtitulo">ACESSO À SAÚDE PÚBLICA</span>
+        <span class="subtitulo">ACESSO À SAÚDE PÚBLICA</span>
 
-<h1>Encontre uma <span>unidade de saúde</span></h1>
+        <h1>
+            Encontre uma <span>unidade de saúde</span>
+        </h1>
 
-<p>
-Localize Unidades Básicas de Saúde nos municípios
-de Mato Grosso do Sul.
-</p>
+        <p>
+            Localize Unidades Básicas de Saúde nos municípios
+            de Mato Grosso do Sul.
+        </p>
 
-</section>
+    </section>
 
-<!-- ÁREA DE PESQUISA -->
+    <!-- ÁREA DE PESQUISA -->
 
-<section class="conteudo-pagina">
+    <section class="conteudo-pagina">
 
-<div class="bloco-texto">
+        <div class="bloco-texto">
 
-<h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
+            <h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
 
-<p>
-Escolha seu município para visualizar unidades de saúde
-e encontrar opções de atendimento público na região.
-</p>
+            <p>
+                Escolha seu município para visualizar unidades de saúde
+                e encontrar opções de atendimento público na região.
+            </p>
 
-</div>
+        </div>
 
-<div class="pesquisa-controles">
+        <!-- SELETOR DE CIDADES -->
 
-<label for="cidade">Escolha sua cidade:</label>
+        <div class="pesquisa-controles">
 
-<select id="cidade" onchange="atualizarMapa()">
+            <label for="cidade">Escolha sua cidade:</label>
 
-<option value="">
--- Selecione um município de MS (79) --
-</option>
+            <select id="cidade" onchange="atualizarMapa()">
 
-</select>
+                <option value="">
+                    -- Selecione um município de MS (79) --
+                </option>
 
-<span id="status">
-Selecione uma cidade para visualizar as UBS no mapa.
-</span>
+            </select>
 
-</div>
+            <span id="status">
+                Selecione uma cidade para visualizar as UBS no mapa.
+            </span>
 
-<!-- MAPA -->
+        </div>
 
-<div class="mapa-box">
+        <!-- MAPA -->
 
-<iframe
-id="mapaFrame"
-allowfullscreen
-loading="lazy">
-</iframe>
+        <div class="mapa-box">
 
-</div>
+            <iframe
+                id="mapaFrame"
+                title="Mapa de unidades básicas de saúde"
+                allowfullscreen
+                loading="lazy">
+            </iframe>
 
-<div class="aviso-informativo">
+        </div>
 
-<strong>Importante:</strong>
+        <!-- AVISO -->
 
-Os resultados apresentados pelo mapa são fornecidos
-pelo Google Maps. A disponibilidade de informações
-pode variar. Confirme diretamente com a unidade ou
-com a Secretaria Municipal de Saúde os serviços,
-horários e atendimento pelo SUS.
+        <div class="aviso-informativo">
 
-</div>
+            <strong>Importante:</strong>
 
-</section>
+            Os resultados apresentados pelo mapa são fornecidos
+            pelo Google Maps. A disponibilidade de informações
+            pode variar. Confirme diretamente com a unidade ou
+            com a Secretaria Municipal de Saúde os serviços,
+            horários e atendimento pelo SUS.
+
+        </div>
+
+    </section>
 
 </main>
 
@@ -199,11 +224,13 @@ const baseUrl = "https://maps.google" + ".com/maps?q=";
 
 const frame = document.getElementById('mapaFrame');
 
-// Carrega o mapa inicial de Mato Grosso do Sul
+// MAPA INICIAL DE MATO GROSSO DO SUL
 
 frame.src = baseUrl +
 encodeURIComponent("Mato Grosso do Sul") +
 "&z=6&output=embed";
+
+// LISTA DOS 79 MUNICÍPIOS
 
 const cidadesMS = [
 
@@ -226,51 +253,52 @@ const cidadesMS = [
 
 ];
 
-// Seleciona o campo de cidades
+// SELEÇÃO DE CIDADES
 
 const select = document.getElementById('cidade');
 
-// Adiciona os municípios ao seletor
+// ADICIONA OS MUNICÍPIOS AO SELETOR
 
 cidadesMS.forEach(cidade => {
 
-const opt = document.createElement('option');
+    const opt = document.createElement('option');
 
-opt.value = cidade;
-opt.textContent = cidade;
+    opt.value = cidade;
+    opt.textContent = cidade;
 
-select.appendChild(opt);
+    select.appendChild(opt);
 
 });
 
-// FUNÇÃO PARA ATUALIZAR O MAPA
+// ATUALIZAÇÃO DO MAPA
 
 function atualizarMapa() {
 
-const cidade = select.value;
+    const cidade = select.value;
 
-const status = document.getElementById('status');
+    const status = document.getElementById('status');
 
-if (!cidade) {
+    if (!cidade) {
 
-frame.src = baseUrl +
-encodeURIComponent("Mato Grosso do Sul") +
-"&z=6&output=embed";
+        frame.src = baseUrl +
+        encodeURIComponent("Mato Grosso do Sul") +
+        "&z=6&output=embed";
 
-status.textContent =
-"Selecione uma cidade para visualizar as UBS no mapa.";
+        status.textContent =
+        "Selecione uma cidade para visualizar as UBS no mapa.";
 
-return;
-}
+        return;
 
-const busca = encodeURIComponent(
-"Unidade Básica de Saúde UBS em " + cidade + " MS"
-);
+    }
 
-frame.src = baseUrl + busca + "&z=13&output=embed";
+    const busca = encodeURIComponent(
+        "Unidade Básica de Saúde UBS em " + cidade + " MS"
+    );
 
-status.textContent =
-"Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
+    frame.src = baseUrl + busca + "&z=13&output=embed";
+
+    status.textContent =
+    "Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
 
 }
 
