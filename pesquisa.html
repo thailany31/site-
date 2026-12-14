@@ -1,72 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de UBS | ELAS EM REDE</title>
+    <link rel="stylesheet" href="assets/css/style.css">
 
-<title>Pesquisa de UBS | ELAS EM REDE</title>
-
-<link rel="stylesheet" href="assets/css/style.css">
-
-<style>
-
-/* CONTROLES DE PESQUISA */
-
-.pesquisa-controles {
-    margin: 30px auto;
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    background: #eee4f7;
-    border: 1px solid #cdb5df;
-    border-radius: 10px;
-}
-
-.pesquisa-controles label {
-    color: #4b286d;
-    font-weight: bold;
-}
-
-.pesquisa-controles select {
-    padding: 12px;
-    font-size: 15px;
-    border: 1px solid #cdb5df;
-    border-radius: 6px;
-    background: #fff;
-    min-width: 280px;
-    color: #5f526b;
-    font-family: inherit;
-}
-
-#status {
-    color: #5f526b;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* MAPA */
-
-.mapa-box {
-    width: 100%;
-    height: 550px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #e2e8f0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-}
-
-.mapa-box iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
- /* BANNER ALINHADO COM O CONTEÚDO DA PÁGINA */
-
+    <style>
+        /* BANNER ALINHADO COM O CONTEÚDO DA PÁGINA */
         .pagina-banner {
             width: 100%;
             max-width: 1000px;
@@ -87,240 +29,222 @@
             display: block;
         }
 
-/* RESPONSIVIDADE */
+        /* CONTROLES DE PESQUISA */
+        .pesquisa-controles {
+            margin: 30px auto;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #eee4f7;
+            border: 1px solid #cdb5df;
+            border-radius: 10px;
+        }
 
-@media (max-width: 768px) {
+        .pesquisa-controles label {
+            color: #4b286d;
+            font-weight: bold;
+        }
 
-    .pesquisa-controles {
-        flex-direction: column;
-        align-items: stretch;
-    }
+        .pesquisa-controles select {
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #cdb5df;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 280px;
+            color: #5f526b;
+            font-family: inherit;
+        }
 
-    .pesquisa-controles select {
-        width: 100%;
-        min-width: 0;
-    }
+        #status {
+            color: #5f526b;
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-    .mapa-box {
-        height: 450px;
-    }
+        /* MAPA */
+        .mapa-box {
+            width: 100%;
+            height: 550px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
 
-}
+        .mapa-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
 
-</style>
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .pesquisa-controles {
+                flex-direction: column;
+                align-items: stretch;
+            }
 
+            .pesquisa-controles select {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .mapa-box {
+                height: 450px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- CABEÇALHO -->
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="logo">
+            <span>ELAS</span> EM REDE
+            <small>Saúde, informação e cuidado ao alcance de todas.</small>
+        </div>
 
-<header class="cabecalho">
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="beneficios.html">Benefícios</a>
+            <a href="pesquisa.html" class="ativo">Pesquisa</a>
+        </nav>
+    </header>
 
-    <div class="logo">
-        <span>ELAS</span> EM REDE
-        <small>Saúde, informação e cuidado ao alcance de todas.</small>
-    </div>
+    <main>
 
-    <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="beneficios.html">Benefícios</a>
-        <a href="pesquisa.html" class="ativo">Pesquisa</a>
-    </nav>
-
-</header>
-
-<main>
-
-    <!-- BANNER DA PÁGINA -->
-
-    <section class="pagina-banner">
-
-        <span class="subtitulo">ACESSO À SAÚDE PÚBLICA</span>
-
-        <h1>
-            Encontre uma <span>unidade de saúde</span>
-        </h1>
-
-        <p>
-            Localize Unidades Básicas de Saúde nos municípios
-            de Mato Grosso do Sul.
-        </p>
-
-    </section>
-
-    <!-- ÁREA DE PESQUISA -->
-
-    <section class="conteudo-pagina">
-
-        <div class="bloco-texto">
-
-            <h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
-
+        <!-- BANNER DA PÁGINA -->
+        <section class="pagina-banner">
+            <span class="subtitulo">ACESSO À SAÚDE PÚBLICA</span>
+            <h1>
+                Encontre uma <span>unidade de saúde</span>
+            </h1>
             <p>
-                Escolha seu município para visualizar unidades de saúde
-                e encontrar opções de atendimento público na região.
+                Localize Unidades Básicas de Saúde nos municípios
+                de Mato Grosso do Sul.
             </p>
+        </section>
 
-        </div>
+        <!-- ÁREA DE PESQUISA -->
+        <section class="conteudo-pagina">
 
-        <!-- SELETOR DE CIDADES -->
+            <div class="bloco-texto">
+                <h2>Unidades Básicas de Saúde (UBS) - Mato Grosso do Sul</h2>
+                <p>
+                    Escolha seu município para visualizar unidades de saúde
+                    e encontrar opções de atendimento público na região.
+                </p>
+            </div>
 
-        <div class="pesquisa-controles">
+            <!-- SELETOR DE CIDADES -->
+            <div class="pesquisa-controles">
+                <label for="cidade">Escolha sua cidade:</label>
 
-            <label for="cidade">Escolha sua cidade:</label>
+                <select id="cidade">
+                    <option value="">
+                        -- Selecione um município de MS (79) --
+                    </option>
+                </select>
 
-            <select id="cidade" onchange="atualizarMapa()">
+                <span id="status" aria-live="polite">
+                    Selecione uma cidade para visualizar as UBS no mapa.
+                </span>
+            </div>
 
-                <option value="">
-                    -- Selecione um município de MS (79) --
-                </option>
+            <!-- MAPA -->
+            <div class="mapa-box">
+                <iframe
+                    id="mapaFrame"
+                    title="Mapa de unidades básicas de saúde"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
 
-            </select>
+            <!-- AVISO -->
+            <div class="aviso-informativo">
+                <strong>Importante:</strong>
+                Os resultados apresentados pelo mapa são fornecidos
+                pelo Google Maps. A disponibilidade de informações
+                pode variar. Confirme diretamente com a unidade ou
+                com a Secretaria Municipal de Saúde os serviços,
+                horários e atendimento pelo SUS.
+            </div>
 
-            <span id="status">
-                Selecione uma cidade para visualizar as UBS no mapa.
-            </span>
+        </section>
 
-        </div>
+    </main>
 
-        <!-- MAPA -->
-
-        <div class="mapa-box">
-
-            <iframe
-                id="mapaFrame"
-                title="Mapa de unidades básicas de saúde"
-                allowfullscreen
-                loading="lazy">
-            </iframe>
-
-        </div>
-
-        <!-- AVISO -->
-
-        <div class="aviso-informativo">
-
-            <strong>Importante:</strong>
-
-            Os resultados apresentados pelo mapa são fornecidos
-            pelo Google Maps. A disponibilidade de informações
-            pode variar. Confirme diretamente com a unidade ou
-            com a Secretaria Municipal de Saúde os serviços,
-            horários e atendimento pelo SUS.
-
-        </div>
-
-    </section>
-
-</main>
-
-<!-- JAVASCRIPT DO MAPA -->
-
-<script>
-
-const baseUrl = "https://maps.google" + ".com/maps?q=";
-
-const frame = document.getElementById('mapaFrame');
-
-// MAPA INICIAL DE MATO GROSSO DO SUL
-
-frame.src = baseUrl +
-encodeURIComponent("Mato Grosso do Sul") +
-"&z=6&output=embed";
-
-// LISTA DOS 79 MUNICÍPIOS
-
-const cidadesMS = [
-
-"Água Clara", "Alcinópolis", "Amambai", "Anastácio", "Anaurilândia",
-"Angélica", "Antônio João", "Aparecida do Taboado", "Aquidauana", "Aral Moreira",
-"Bandeirantes", "Bataguassu", "Batayporã", "Bela Vista", "Bodoquena",
-"Bonito", "Brasilândia", "Caarapó", "Camapuã", "Campo Grande",
-"Caracol", "Cassilândia", "Chapadão do Sul", "Corguinho", "Coronel Sapucaia",
-"Corumbá", "Costa Rica", "Coxim", "Deodápolis", "Dois Irmãos do Buriti",
-"Douradina", "Dourados", "Eldorado", "Fátima do Sul", "Figueirão",
-"Glória de Dourados", "Guia Lopes da Laguna", "Iguatemi", "Inocência", "Itaporã",
-"Itaquiraí", "Ivinhema", "Japorã", "Jaraguari", "Jardim",
-"Jateí", "Juti", "Ladário", "Laguna Carapã", "Maracaju",
-"Miranda", "Mundo Novo", "Naviraí", "Nioaque", "Nova Alvorada do Sul",
-"Nova Andradina", "Novo Horizonte do Sul", "Paraíso das Águas", "Paranaíba", "Paranhos",
-"Pedro Gomes", "Ponta Porã", "Porto Murtinho", "Ribas do Rio Pardo", "Rio Brilhante",
-"Rio Negro", "Rio Verde de Mato Grosso", "Rochedo", "Santa Rita do Pardo", "São Gabriel do Oeste",
-"Selvíria", "Sete Quedas", "Sidrolândia", "Sonora", "Tacuru",
-"Taquarussu", "Terenos", "Três Lagoas", "Vicentina"
-
-];
-
-// SELEÇÃO DE CIDADES
-
-const select = document.getElementById('cidade');
-
-// ADICIONA OS MUNICÍPIOS AO SELETOR
-
-cidadesMS.forEach(cidade => {
-
-    const opt = document.createElement('option');
-
-    opt.value = cidade;
-    opt.textContent = cidade;
-
-    select.appendChild(opt);
-
-});
-
-// ATUALIZAÇÃO DO MAPA
-
-function atualizarMapa() {
-
-    const cidade = select.value;
-
-    const status = document.getElementById('status');
-
-    if (!cidade) {
-
-        frame.src = baseUrl +
-        encodeURIComponent("Mato Grosso do Sul") +
-        "&z=6&output=embed";
-
-        status.textContent =
-        "Selecione uma cidade para visualizar as UBS no mapa.";
-
-        return;
-
-    }
-
-    const busca = encodeURIComponent(
-        "Unidade Básica de Saúde UBS em " + cidade + " MS"
-    );
-
-    frame.src = baseUrl + busca + "&z=13&output=embed";
-
-    status.textContent =
-    "Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
-
-}
-
-</script>
-
-</body>
-</html>
- <!-- RODAPÉ -->
-
+    <!-- RODAPÉ (AGORA DENTRO DO BODY) -->
     <footer class="rodape">
-
         <h2>ELAS EM REDE</h2>
-
         <p>Saúde, informação e cuidado ao alcance de todas.</p>
-
         <p>Trabalho de Conclusão de Curso – 3º Ano do Ensino Médio</p>
-
         <p>Escola Estadual Alício Araújo</p>
-
         <small>© 2026 ELAS EM REDE. Projeto educacional.</small>
-
     </footer>
+
+    <!-- JAVASCRIPT DO MAPA -->
+    <script>
+        const baseUrl = "https://maps.google.com/maps?q=";
+        const frame = document.getElementById('mapaFrame');
+        const select = document.getElementById('cidade');
+        const status = document.getElementById('status');
+
+        // MAPA INICIAL DE MATO GROSSO DO SUL
+        frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
+
+        // LISTA DOS 79 MUNICÍPIOS
+        const cidadesMS = [
+            "Água Clara", "Alcinópolis", "Amambai", "Anastácio", "Anaurilândia",
+            "Angélica", "Antônio João", "Aparecida do Taboado", "Aquidauana", "Aral Moreira",
+            "Bandeirantes", "Bataguassu", "Batayporã", "Bela Vista", "Bodoquena",
+            "Bonito", "Brasilândia", "Caarapó", "Camapuã", "Campo Grande",
+            "Caracol", "Cassilândia", "Chapadão do Sul", "Corguinho", "Coronel Sapucaia",
+            "Corumbá", "Costa Rica", "Coxim", "Deodápolis", "Dois Irmãos do Buriti",
+            "Douradina", "Dourados", "Eldorado", "Fátima do Sul", "Figueirão",
+            "Glória de Dourados", "Guia Lopes da Laguna", "Iguatemi", "Inocência", "Itaporã",
+            "Itaquiraí", "Ivinhema", "Japorã", "Jaraguari", "Jardim",
+            "Jateí", "Juti", "Ladário", "Laguna Carapã", "Maracaju",
+            "Miranda", "Mundo Novo", "Naviraí", "Nioaque", "Nova Alvorada do Sul",
+            "Nova Andradina", "Novo Horizonte do Sul", "Paraíso das Águas", "Paranaíba", "Paranhos",
+            "Pedro Gomes", "Ponta Porã", "Porto Murtinho", "Ribas do Rio Pardo", "Rio Brilhante",
+            "Rio Negro", "Rio Verde de Mato Grosso", "Rochedo", "Santa Rita do Pardo", "São Gabriel do Oeste",
+            "Selvíria", "Sete Quedas", "Sidrolândia", "Sonora", "Tacuru",
+            "Taquarussu", "Terenos", "Três Lagoas", "Vicentina"
+        ];
+
+        // ADICIONA OS MUNICÍPIOS AO SELETOR
+        cidadesMS.forEach(cidade => {
+            const opt = document.createElement('option');
+            opt.value = cidade;
+            opt.textContent = cidade;
+            select.appendChild(opt);
+        });
+
+        // ATUALIZAÇÃO DO MAPA
+        function atualizarMapa() {
+            const cidade = select.value;
+
+            if (!cidade) {
+                frame.src = baseUrl + encodeURIComponent("Mato Grosso do Sul") + "&z=6&output=embed";
+                status.textContent = "Selecione uma cidade para visualizar as UBS no mapa.";
+                return;
+            }
+
+            const busca = encodeURIComponent("Unidade Básica de Saúde UBS em " + cidade + " MS");
+            frame.src = baseUrl + busca + "&z=13&output=embed";
+            status.textContent = "Exibindo Unidades Básicas de Saúde em " + cidade + " - MS.";
+        }
+
+        // ESCUTA A MUDANÇA NO SELETOR
+        select.addEventListener('change', atualizarMapa);
+    </script>
 
 </body>
 
